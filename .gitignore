@@ -1,0 +1,19 @@
+# Secrets (required by the subject)
+.env
+.env.*
+!.env.example
+
+# Pictures made by users
+app/public/uploads/
+
+# Claude Code files (local only, never pushed)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.mcp.json
+
+# System / editor
+.DS_Store
+.vscode/
+.idea/

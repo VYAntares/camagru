@@ -1,0 +1,350 @@
+/* Simple, plain style. Mobile first. */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: #1a5fb4;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1 {
+    font-size: 1.6em;
+}
+
+h2 {
+    font-size: 1.2em;
+}
+
+/* ---------- Header / footer ---------- */
+
+.header {
+    background: #222;
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav a,
+.nav .link-button {
+    color: #fff;
+    margin-left: 14px;
+    text-decoration: none;
+}
+
+.nav a:hover,
+.nav .link-button:hover {
+    text-decoration: underline;
+}
+
+.main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.footer {
+    background: #222;
+    color: #aaa;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* ---------- Boxes and messages ---------- */
+
+.box {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.narrow {
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.center {
+    text-align: center;
+}
+
+.muted {
+    color: #666;
+}
+
+.flash {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin: 0 0 12px;
+}
+
+.flash-success {
+    background: #e3f4e3;
+    border: 1px solid #9c9;
+}
+
+.flash-error {
+    background: #fbe3e3;
+    border: 1px solid #d99;
+}
+
+/* ---------- Forms ---------- */
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+textarea {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font: inherit;
+}
+
+small {
+    display: block;
+    color: #666;
+    margin-top: 4px;
+}
+
+button {
+    margin-top: 12px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #1a5fb4;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #154c91;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+button.danger {
+    background: #c01c28;
+}
+
+button.small {
+    padding: 4px 10px;
+    margin-top: 4px;
+    font-size: 0.9em;
+}
+
+.link-button {
+    background: none;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+}
+
+.link-button:hover {
+    background: none;
+}
+
+.inline {
+    display: inline;
+}
+
+.checkbox {
+    font-weight: normal;
+}
+
+/* ---------- Gallery ---------- */
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -8px;
+}
+
+.card {
+    width: 100%;
+    margin: 0 8px 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #222;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.card-info {
+    display: block;
+    padding: 8px;
+}
+
+.card-info span {
+    display: block;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.pagination {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.pagination a,
+.pagination span {
+    margin: 0 8px;
+}
+
+.full {
+    width: 100%;
+}
+
+.actions button {
+    margin: 0 0 0 8px;
+}
+
+.comment {
+    border-top: 1px solid #eee;
+    padding: 6px 0;
+}
+
+.comment p {
+    margin: 4px 0;
+}
+
+/* ---------- Editor ---------- */
+
+.stickers {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.sticker {
+    margin: 0 8px 8px 0;
+    cursor: pointer;
+}
+
+.sticker input {
+    display: none;
+}
+
+.sticker img {
+    width: 96px;
+    height: 72px;
+    border: 3px solid #ddd;
+    border-radius: 4px;
+    background: #ccc;
+}
+
+.sticker input:checked + img {
+    border-color: #1a5fb4;
+}
+
+.camera {
+    max-width: 640px;
+}
+
+/* A 4:3 box (same size ratio as the final picture). */
+.camera-frame {
+    position: relative;
+    height: 0;
+    padding-bottom: 75%;
+    overflow: hidden;
+    background: #000;
+}
+
+#webcam,
+.sticker-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Show the webcam like a mirror. The sticker is not flipped. */
+#webcam {
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.thumb {
+    margin-bottom: 12px;
+}
+
+/* ---------- Bigger screens ---------- */
+
+@media (min-width: 600px) {
+    .card {
+        width: calc(50% - 16px);
+    }
+}
+
+@media (min-width: 900px) {
+    .card {
+        width: calc(33.333% - 16px);
+    }
+
+    .editor {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .editor-main {
+        flex: 3;
+        margin-right: 16px;
+    }
+
+    .editor-side {
+        flex: 1;
+    }
+}
