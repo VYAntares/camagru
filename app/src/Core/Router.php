@@ -13,22 +13,26 @@ final class Router
     /** @var array<int, array{method: string, regex: string, handler: array{0: class-string, 1: string}}> */
     private array $routes = [];
 
+    /** Adds a page for a GET request. */
     public function get(string $path, array $handler): void
     {
         $this->add('GET', $path, $handler);
     }
 
+    /** Adds an action for a POST request. */
     public function post(string $path, array $handler): void
     {
         $this->add('POST', $path, $handler);
     }
 
+    /** Saves a route. The path becomes a regex: "{id}" matches a number. */
     private function add(string $method, string $path, array $handler): void
     {
         $regex = '#^' . str_replace('\{id\}', '(\d+)', preg_quote($path, '#')) . '$#';
         $this->routes[] = ['method' => $method, 'regex' => $regex, 'handler' => $handler];
     }
 
+    /** Finds the route for the URL, checks the CSRF token for POST and calls the controller. */
     public function dispatch(string $method, string $uri): void
     {
         $path = parse_url($uri, PHP_URL_PATH);

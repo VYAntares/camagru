@@ -11,6 +11,7 @@ final class GalleryController
 {
     public const PER_PAGE = 6;
 
+    /** Shows one page of the public gallery, newest pictures first. */
     public function index(): void
     {
         $total = Image::countAll();

@@ -60,6 +60,7 @@ final class ImageMaker
         return self::fromBinary($binary);
     }
 
+    /** Checks the file content (type, size) and opens it as an image with GD. */
     private static function fromBinary(string $binary): GdImage
     {
         if (strlen($binary) > self::MAX_BYTES) {
@@ -130,6 +131,7 @@ final class ImageMaker
         );
     }
 
+    /** Deletes a picture file from the uploads folder. */
     public static function deleteFile(string $filename): void
     {
         // The name comes from the database, but we check it anyway.
@@ -141,6 +143,7 @@ final class ImageMaker
         }
     }
 
+    /** Folder where the final pictures are saved. */
     private static function uploadDir(): string
     {
         return ROOT . '/public/uploads';

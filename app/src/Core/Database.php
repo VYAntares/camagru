@@ -11,6 +11,7 @@ final class Database
 {
     private static ?PDO $pdo = null;
 
+    /** Opens the connection to MySQL the first time, then gives the same one. */
     public static function get(): PDO
     {
         if (self::$pdo === null) {

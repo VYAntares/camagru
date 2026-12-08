@@ -28,6 +28,7 @@ final class Mailer
         }
     }
 
+    /** Talks to the SMTP server step by step to send one email. Throws an error if a step fails. */
     private function deliver(string $to, string $subject, string $body): void
     {
         $host = env('SMTP_HOST', 'mailpit');
@@ -91,6 +92,7 @@ final class Mailer
         }
     }
 
+    /** Sends one SMTP line and checks the answer code. */
     private function command(string $line, int $code): void
     {
         fwrite($this->socket, $line . "\r\n");

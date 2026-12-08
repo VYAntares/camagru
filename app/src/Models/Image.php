@@ -8,6 +8,7 @@ use App\Core\Database;
 
 final class Image
 {
+    /** Saves a new picture for a user. Returns its id. */
     public static function create(int $userId, string $filename): int
     {
         Database::get()
@@ -25,6 +26,7 @@ final class Image
         return $image === false ? null : $image;
     }
 
+    /** Number of pictures in the gallery. */
     public static function countAll(): int
     {
         return (int) Database::get()->query('SELECT COUNT(*) FROM images')->fetchColumn();
@@ -42,6 +44,7 @@ final class Image
         return $stmt->fetchAll();
     }
 
+    /** All the pictures of one user, newest first. */
     public static function byUser(int $userId): array
     {
         $stmt = Database::get()->prepare(
@@ -52,11 +55,13 @@ final class Image
         return $stmt->fetchAll();
     }
 
+    /** Deletes a picture from the database. */
     public static function delete(int $id): void
     {
         Database::get()->prepare('DELETE FROM images WHERE id = ?')->execute([$id]);
     }
 
+    /** SQL start to read pictures with the author name, like count and comment count. */
     private static function selectWithCounts(): string
     {
         return 'SELECT i.id, i.user_id, i.filename, i.created_at, u.username,

@@ -34,6 +34,7 @@ final class ImageController
         ]);
     }
 
+    /** Likes the picture, or removes the like if it is already there. Only for logged-in users. */
     public function like(int $id): void
     {
         $user = Auth::requireLogin();
@@ -45,6 +46,7 @@ final class ImageController
         redirect('/image/' . $id);
     }
 
+    /** Adds a comment and sends an email to the author if they want it. Only for logged-in users. */
     public function comment(int $id): void
     {
         $user = Auth::requireLogin();

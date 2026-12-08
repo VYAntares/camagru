@@ -23,16 +23,19 @@ final class Auth
         return self::$user;
     }
 
+    /** True if someone is logged in. */
     public static function check(): bool
     {
         return self::user() !== null;
     }
 
+    /** Id of the logged-in user, or 0. */
     public static function id(): int
     {
         return (int) (self::user()['id'] ?? 0);
     }
 
+    /** Logs the user in with a new session id (stops session fixation). */
     public static function login(int $userId): void
     {
         Session::regenerate();
@@ -41,6 +44,7 @@ final class Auth
         self::$loaded = false;
     }
 
+    /** Logs the user out: clears the session data and gives a new session id. */
     public static function logout(): void
     {
         $_SESSION = [];

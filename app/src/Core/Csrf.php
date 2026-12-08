@@ -11,6 +11,7 @@ namespace App\Core;
  */
 final class Csrf
 {
+    /** The secret token of this session. Made on first use. */
     public static function token(): string
     {
         if (empty($_SESSION['csrf_token'])) {
@@ -19,6 +20,7 @@ final class Csrf
         return $_SESSION['csrf_token'];
     }
 
+    /** True if the token sent by the form is the token of this session. */
     public static function check(string $token): bool
     {
         return !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);

@@ -7,6 +7,7 @@ namespace App\Core;
 /** Session start and flash messages (messages shown once, on the next page). */
 final class Session
 {
+    /** Starts the session with a safe cookie (httponly, samesite). */
     public static function start(): void
     {
         session_name('camagru_session');
@@ -46,6 +47,7 @@ final class Session
         $_SESSION['old'] = $values;
     }
 
+    /** Gives the saved form values once, then forgets them. */
     public static function takeOld(): array
     {
         $old = $_SESSION['old'] ?? [];

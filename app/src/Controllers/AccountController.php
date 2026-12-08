@@ -13,12 +13,14 @@ use App\Models\User;
 /** Account settings. Only for logged-in users. */
 final class AccountController
 {
+    /** Shows the account page with the forms to change the profile, password and email choice. */
     public function index(): void
     {
         $user = Auth::requireLogin();
         View::render('account/index', ['title' => 'My account', 'user' => $user]);
     }
 
+    /** Changes the username and email. Checks the current password and that the new names are free. */
     public function updateProfile(): void
     {
         $user = Auth::requireLogin();
@@ -48,6 +50,7 @@ final class AccountController
         redirect('/account');
     }
 
+    /** Changes the password. Checks the current password and the strength of the new one. */
     public function updatePassword(): void
     {
         $user = Auth::requireLogin();
@@ -68,6 +71,7 @@ final class AccountController
         redirect('/account');
     }
 
+    /** Saves the choice: get an email or not when someone comments on my pictures. */
     public function updateNotifications(): void
     {
         $user = Auth::requireLogin();
@@ -76,6 +80,7 @@ final class AccountController
         redirect('/account');
     }
 
+    /** Shows the error messages and goes back to the account page. */
     private function fail(array $errors): never
     {
         foreach ($errors as $error) {

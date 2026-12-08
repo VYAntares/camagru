@@ -7,6 +7,7 @@ namespace App\Core;
 /** Form checks. Each function returns an error message, or null if OK. */
 final class Validator
 {
+    /** Username: 3 to 20 letters, numbers or _. */
     public static function username(string $username): ?string
     {
         if (!preg_match('/^[A-Za-z0-9_]{3,20}$/', $username)) {
@@ -15,6 +16,7 @@ final class Validator
         return null;
     }
 
+    /** Email must be a valid address. */
     public static function email(string $email): ?string
     {
         if (strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
@@ -23,6 +25,7 @@ final class Validator
         return null;
     }
 
+    /** Password: 8 to 72 characters with a lowercase letter, an uppercase letter and a number. */
     public static function password(string $password): ?string
     {
         if (strlen($password) < 8 || strlen($password) > 72
@@ -34,6 +37,7 @@ final class Validator
         return null;
     }
 
+    /** Comment: 1 to 500 characters. */
     public static function comment(string $body): ?string
     {
         $length = mb_strlen($body);

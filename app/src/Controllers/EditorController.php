@@ -14,6 +14,7 @@ use InvalidArgumentException;
 /** Page to take or upload a picture and add a sticker. Only for logged-in users. */
 final class EditorController
 {
+    /** Shows the editor: webcam, stickers, upload form and my pictures. */
     public function index(): void
     {
         $user = Auth::requireLogin();
@@ -24,6 +25,7 @@ final class EditorController
         ]);
     }
 
+    /** Gets the photo (webcam or upload), adds the stickers on the server and saves the picture. */
     public function create(): void
     {
         $user = Auth::requireLogin();

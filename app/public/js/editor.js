@@ -19,6 +19,7 @@
     var MAX_FILE_SIZE = 5 * 1024 * 1024;
     var webcamReady = false;
 
+    // True if the sticker with this name is checked.
     function isChosen(name) {
         for (var i = 0; i < stickers.length; i++) {
             if (stickers[i].checked && stickers[i].value === name) {
@@ -28,6 +29,7 @@
         return false;
     }
 
+    // True if at least one sticker is checked.
     function stickerChosen() {
         for (var i = 0; i < stickers.length; i++) {
             if (stickers[i].checked) {
@@ -44,6 +46,7 @@
         }
     }
 
+    // A sticker was checked or unchecked: update the preview and the buttons.
     function onStickerChange() {
         updateStickerPreview();
         updateButtons();
@@ -57,15 +60,18 @@
         hint.hidden = hasSticker || !webcamReady;
     }
 
+    // No webcam: hide the camera and show a message.
     function showWebcamError() {
         camera.hidden = true;
         captureButton.hidden = true;
         webcamError.hidden = false;
     }
 
+    // Asks the browser for the webcam and shows it in the video. Works with old browsers too.
     function startWebcam() {
         var constraints = { video: true, audio: false };
 
+        // Puts the webcam stream in the video tag.
         function onStream(stream) {
             if ('srcObject' in video) {
                 video.srcObject = stream;

@@ -8,6 +8,7 @@ use App\Core\Database;
 
 final class Comment
 {
+    /** Saves a new comment on a picture. */
     public static function create(int $imageId, int $userId, string $body): void
     {
         Database::get()
@@ -15,6 +16,7 @@ final class Comment
             ->execute([$imageId, $userId, $body]);
     }
 
+    /** All the comments of a picture with their author, oldest first. */
     public static function forImage(int $imageId): array
     {
         $stmt = Database::get()->prepare(

@@ -8,6 +8,7 @@ use App\Core\Database;
 
 final class Like
 {
+    /** True if this user already likes this picture. */
     public static function exists(int $userId, int $imageId): bool
     {
         $stmt = Database::get()->prepare('SELECT 1 FROM likes WHERE user_id = ? AND image_id = ?');

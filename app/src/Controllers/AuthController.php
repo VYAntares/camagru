@@ -19,12 +19,14 @@ final class AuthController
 
     // ---------- Sign up ----------
 
+    /** Shows the sign up form. */
     public function showRegister(): void
     {
         $this->redirectIfLoggedIn();
         View::render('auth/register', ['title' => 'Sign up', 'old' => Session::takeOld()]);
     }
 
+    /** Checks the sign up form, creates the user and sends the confirmation email. */
     public function register(): void
     {
         $this->redirectIfLoggedIn();
@@ -54,6 +56,7 @@ final class AuthController
         redirect('/login');
     }
 
+    /** Confirms the account when the user clicks the link from the email. */
     public function verify(): void
     {
         $userId = Token::consume(query('token'), Token::VERIFY);
@@ -68,12 +71,14 @@ final class AuthController
 
     // ---------- Log in / log out ----------
 
+    /** Shows the login form. */
     public function showLogin(): void
     {
         $this->redirectIfLoggedIn();
         View::render('auth/login', ['title' => 'Log in', 'old' => Session::takeOld()]);
     }
 
+    /** Logs the user in if the username and password are right and the account is confirmed. */
     public function login(): void
     {
         $this->redirectIfLoggedIn();
@@ -101,6 +106,7 @@ final class AuthController
         redirect('/');
     }
 
+    /** Logs the user out and goes back to the gallery. */
     public function logout(): void
     {
         Auth::logout();
@@ -110,11 +116,13 @@ final class AuthController
 
     // ---------- Forgot password ----------
 
+    /** Shows the form to ask for a password reset email. */
     public function showForgot(): void
     {
         View::render('auth/forgot', ['title' => 'Forgot password']);
     }
 
+    /** Sends an email with a link to reset the password, if the email has an account. */
     public function forgot(): void
     {
         $email = post('email');
@@ -135,6 +143,7 @@ final class AuthController
         redirect('/login');
     }
 
+    /** Shows the form to choose a new password, if the link from the email is valid. */
     public function showReset(): void
     {
         $token = query('token');
@@ -147,6 +156,7 @@ final class AuthController
         View::render('auth/reset', ['title' => 'New password', 'token' => $token, 'username' => $user['username']]);
     }
 
+    /** Saves the new password from the reset form. The link works only once. */
     public function reset(): void
     {
         $token = post('token');
@@ -174,6 +184,7 @@ final class AuthController
 
     // ---------- Helpers ----------
 
+    /** Makes a new confirmation link (valid 24 hours) and sends it by email. */
     private function sendVerifyEmail(int $userId, string $username, string $email): void
     {
         $token = Token::create($userId, Token::VERIFY, self::VERIFY_LIFETIME);
@@ -189,6 +200,7 @@ final class AuthController
         }
     }
 
+    /** Sends a logged-in user to the gallery: they do not need the login or sign up pages. */
     private function redirectIfLoggedIn(): void
     {
         if (Auth::check()) {
@@ -196,6 +208,7 @@ final class AuthController
         }
     }
 
+    /** Shows the error messages, keeps the form values and goes back to the form. */
     private function failWith(array $errors, array $old, string $path): never
     {
         foreach ($errors as $error) {
